@@ -1,9 +1,11 @@
-[gd_scene load_steps=14 format=3 uid="uid://kntsprkymyog"]
+[gd_scene load_steps=19 format=3 uid="uid://kntsprkymyog"]
 
+[ext_resource type="Texture2D" uid="uid://btncsexgd3l58" path="res://Assets/Texture/blue_grid.png" id="1_2kxnn"]
 [ext_resource type="PackedScene" uid="uid://b230ua12r7uy8" path="res://FPSController/FPSController.tscn" id="2_dh0h2"]
-[ext_resource type="Material" uid="uid://0bttvhf7k3pa" path="res://Assets/Material3D/standard_material_3d_1.tres" id="2_xyxly"]
 [ext_resource type="Material" uid="uid://brgpodcsb46mj" path="res://Assets/Material3D/standard_material_3d_2.tres" id="3_2kxnn"]
 [ext_resource type="Material" uid="uid://c5jy4e6wqjylm" path="res://Assets/Material3D/standard_material_3d_3.tres" id="3_rx13d"]
+[ext_resource type="Script" uid="uid://cy2yswtgo5y3g" path="res://Assets/GDScripts/mirror.gd" id="5_6ahlx"]
+[ext_resource type="Shader" uid="uid://3sgw3tg5asyg" path="res://Assets/Shaders/MirrorShader.gdshader" id="5_rx13d"]
 
 [sub_resource type="Environment" id="Environment_dh0h2"]
 
@@ -14,9 +16,11 @@
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_dh0h2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rx13d"]
-albedo_color = Color(0.7058824, 1, 1, 1)
+albedo_texture = ExtResource("1_2kxnn")
+uv1_scale = Vector3(1000, 1000, 1)
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_lnoio"]
+size = Vector2(1, 1)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_f6kox"]
 
@@ -24,6 +28,17 @@ albedo_color = Color(0.7058824, 1, 1, 1)
 material = ExtResource("3_rx13d")
 
 [sub_resource type="Skin" id="Skin_f6eii"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_6ahlx"]
+viewport_path = NodePath("Mirror3DNode/Mirror3DMesh/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6ahlx"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("5_rx13d")
+shader_parameter/refl_tx = SubResource("ViewportTexture_6ahlx")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_rx13d"]
 
 [node name="World" type="Node3D"]
 
@@ -33,6 +48,7 @@ camera_attributes = SubResource("CameraAttributesPractical_xyxly")
 compositor = SubResource("Compositor_2kxnn")
 
 [node name="PlayGround" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5600395, 0)
 physics_material_override = SubResource("PhysicsMaterial_dh0h2")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PlayGround"]
@@ -47,20 +63,13 @@ shape = SubResource("WorldBoundaryShape3D_f6kox")
 transform = Transform3D(0.18909548, 0.87725383, -0.44121268, 0, 0.44931898, 0.8933714, 0.9819587, -0.1689325, 0.08496419, -40.889114, 68.53921, 0)
 
 [node name="CharacterBody3D" parent="." instance=ExtResource("2_dh0h2")]
-transform = Transform3D(0.074352115, 0, -0.9972321, 0, 1, 0, 0.9972321, 0, 0.074352115, 4.9041805, 2.3841858e-07, 0.45523667)
-
-[node name="Node3D" type="Node3D" parent="."]
-transform = Transform3D(5.555, 0, 0, 0, 5.555, 0, 0, 0, 5.555, -17.090553, 0, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D"]
-material_override = ExtResource("2_xyxly")
-mesh = SubResource("CylinderMesh_xyxly")
-skin = SubResource("Skin_f6eii")
+transform = Transform3D(0.074352115, 0, -0.9972321, 0, 1, 0, 0.9972321, 0, 0.074352115, -16.363014, -1.5717278, 2.0408864)
 
 [node name="Node3D2" type="Node3D" parent="."]
 transform = Transform3D(5.555, 0, 0, 0, 5.555, 0, 0, 0, 5.555, -3.1541634, 0, 19.367819)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5149074, 0)
 material_override = ExtResource("3_2kxnn")
 mesh = SubResource("CylinderMesh_xyxly")
 skin = SubResource("Skin_f6eii")
@@ -69,6 +78,24 @@ skin = SubResource("Skin_f6eii")
 transform = Transform3D(5.555, 0, 0, 0, 5.555, 0, 0, 0, 5.555, 9.755747, 0, -15.142576)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Node3D3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59055835, 0)
 material_override = ExtResource("3_2kxnn")
 mesh = SubResource("CylinderMesh_xyxly")
 skin = SubResource("Skin_f6eii")
+
+[node name="Mirror3DNode" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.506966, 0, 0)
+
+[node name="Mirror3DMesh" type="MeshInstance3D" parent="Mirror3DNode"]
+transform = Transform3D(-2.1855695e-07, 5, 0, -5, -2.1855695e-07, 0, 0, 0, 5, -0.008117524, 3.4933734, 0.0047523975)
+material_override = SubResource("ShaderMaterial_6ahlx")
+mesh = SubResource("PlaneMesh_rx13d")
+script = ExtResource("5_6ahlx")
+
+[node name="SubViewport" type="SubViewport" parent="Mirror3DNode/Mirror3DMesh"]
+
+[node name="Camera3D" type="Camera3D" parent="Mirror3DNode/Mirror3DMesh/SubViewport"]
+transform = Transform3D(1.3411045e-07, 7.1054274e-15, 1, -8.4703295e-22, 1, -7.1054274e-15, -1, 1.0587912e-22, 1.3411045e-07, -28.316753, 3.2683501, -1.4494501)
+
+[node name="DummyCam" type="Node3D" parent="Mirror3DNode/Mirror3DMesh"]
+transform = Transform3D(-8.742278e-09, -0.2, 0, 0.2, -8.742278e-09, 0, 0, 0, 0.2, 0.6986747, 0.0016236305, -0.00095047953)

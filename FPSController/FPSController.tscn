@@ -1,28 +1,27 @@
-[gd_scene load_steps=5 format=3 uid="uid://b230ua12r7uy8"]
+[gd_scene load_steps=10 format=3 uid="uid://b230ua12r7uy8"]
 
 [ext_resource type="Script" uid="uid://c2h36leuxe0sw" path="res://FPSController/fps_controller.gd" id="1_2j53v"]
-[ext_resource type="PackedScene" uid="uid://t0n46vrtngac" path="res://Assets/Model/CapsuleShades.fbx" id="2_jryqt"]
+[ext_resource type="PackedScene" uid="uid://cwpqcdj6gilhr" path="res://Scenes/CharacterSkin.tscn" id="2_vcg3l"]
+[ext_resource type="Script" uid="uid://b4wx8oura2dy7" path="res://Assets/GDScripts/main_cam.gd" id="3_vcg3l"]
+[ext_resource type="Script" uid="uid://cut0ue6bmcyv6" path="res://Assets/GDScripts/StateMachine/StateMachine.gd" id="4_oijtd"]
+[ext_resource type="Script" uid="uid://ck2yi6wnm7qry" path="res://FPSController/idle.gd" id="5_o2vjx"]
+[ext_resource type="Script" uid="uid://osmhlh7xwxka" path="res://FPSController/walk.gd" id="6_48f3b"]
+[ext_resource type="Script" uid="uid://dlhapny15mav" path="res://FPSController/jump.gd" id="7_0gnew"]
+[ext_resource type="Script" uid="uid://ig15bmgsr0f5" path="res://FPSController/fall.gd" id="8_24kai"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sh265"]
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_jryqt"]
-
-[node name="CharacterBody3D" type="CharacterBody3D"]
+[node name="FPS_controller" type="CharacterBody3D"]
 script = ExtResource("1_2j53v")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9355278, 0)
 shape = SubResource("CapsuleShape3D_sh265")
 
 [node name="WorldModel" type="Node3D" parent="."]
 unique_name_in_owner = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldModel"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("CapsuleMesh_jryqt")
-
-[node name="CapsuleShades" parent="WorldModel" instance=ExtResource("2_jryqt")]
-transform = Transform3D(-0.99536103, 0, 0.09621048, 0, 1, 0, -0.09621048, 0, -0.99536103, 0, 0.8791884, -0.005250454)
+[node name="CharacterSkin" parent="WorldModel" instance=ExtResource("2_vcg3l")]
 
 [node name="Head" type="Node3D" parent="."]
 unique_name_in_owner = true
@@ -31,3 +30,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.79, 0)
 [node name="Camera3D" type="Camera3D" parent="Head"]
 unique_name_in_owner = true
 cull_mask = 1048573
+script = ExtResource("3_vcg3l")
+
+[node name="StateMachine" type="Node3D" parent="." node_paths=PackedStringArray("current_state")]
+script = ExtResource("4_oijtd")
+current_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://cut0ue6bmcyv6"
+
+[node name="Idle" type="Node3D" parent="StateMachine" node_paths=PackedStringArray("fps_controller")]
+script = ExtResource("5_o2vjx")
+fps_controller = NodePath("../..")
+metadata/_custom_type_script = "uid://c4yxavbk85pyr"
+
+[node name="Walk" type="Node3D" parent="StateMachine" node_paths=PackedStringArray("fps_controller")]
+script = ExtResource("6_48f3b")
+fps_controller = NodePath("../..")
+metadata/_custom_type_script = "uid://c4yxavbk85pyr"
+
+[node name="Jump" type="Node3D" parent="StateMachine" node_paths=PackedStringArray("fps_controller")]
+script = ExtResource("7_0gnew")
+fps_controller = NodePath("../..")
+metadata/_custom_type_script = "uid://c4yxavbk85pyr"
+
+[node name="Fall" type="Node3D" parent="StateMachine" node_paths=PackedStringArray("fps_controller")]
+script = ExtResource("8_24kai")
+fps_controller = NodePath("../..")
+metadata/_custom_type_script = "uid://c4yxavbk85pyr"

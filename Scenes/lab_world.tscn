@@ -1,0 +1,103 @@
+[gd_scene load_steps=14 format=3 uid="uid://byipspf0sd4ld"]
+
+[ext_resource type="Script" uid="uid://b4wx8oura2dy7" path="res://Assets/GDScripts/main_cam.gd" id="3_1gasw"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_yoeg7"]
+size = Vector2(20, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yoeg7"]
+albedo_color = Color(0.3743096, 0.5467569, 0.95273846, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8rf7i"]
+material = SubResource("StandardMaterial3D_yoeg7")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gq3df"]
+albedo_color = Color(0.7293391, 0.35192326, 0.9827927, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1gasw"]
+material = SubResource("StandardMaterial3D_gq3df")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_misgq"]
+albedo_color = Color(9.1448425e-07, 0.668511, 0.49390906, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kdobb"]
+material = SubResource("StandardMaterial3D_misgq")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u40is"]
+albedo_color = Color(0.7884398, 0.49153513, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qhpaj"]
+material = SubResource("StandardMaterial3D_u40is")
+
+[sub_resource type="Animation" id="Animation_8rf7i"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.7853982, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_yoeg7"]
+resource_name = "Round"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -0.7853982, 0), Vector3(0, 0.78539824, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8rf7i"]
+_data = {
+&"RESET": SubResource("Animation_8rf7i"),
+&"Round": SubResource("Animation_yoeg7")
+}
+
+[node name="LabWorld" type="Node3D"]
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_yoeg7")
+
+[node name="Block" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48840332, 0)
+mesh = SubResource("BoxMesh_8rf7i")
+
+[node name="Block2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8680325, 0.48840332, 3.3583283)
+mesh = SubResource("BoxMesh_1gasw")
+
+[node name="Block3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82097113, 0.48840308, 2.4976954)
+mesh = SubResource("BoxMesh_kdobb")
+
+[node name="Block4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2453504, 0.48840332, -2.344316)
+mesh = SubResource("BoxMesh_qhpaj")
+
+[node name="CamBase" type="Node3D" parent="."]
+transform = Transform3D(0.7071067, 0, -0.7071067, 0, 0.99999994, 0, 0.7071067, 0, 0.7071067, -9.35783, 3.1191747, 0)
+
+[node name="MainCam" type="Camera3D" parent="CamBase"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 15.537698, 7.450581e-09, 1.3705042e-07)
+current = true
+script = ExtResource("3_1gasw")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CamBase"]
+libraries = {
+&"": SubResource("AnimationLibrary_8rf7i")
+}
+autoplay = "Round"
